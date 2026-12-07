@@ -1,7 +1,7 @@
 ## 6.10.0
 
 * Adds `VideoPlayerAndroidOptions` and forwards Android-specific creation options through `VideoPlayerOptions`.
-* Updates minimum supported SDK version to Flutter 3.41/Dart 3.11.
+* Updates minimum supported SDK version to Flutter 3.44/Dart 3.12.
 
 ## 6.9.0
 

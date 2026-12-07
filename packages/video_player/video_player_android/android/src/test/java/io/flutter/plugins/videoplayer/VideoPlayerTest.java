@@ -32,6 +32,7 @@ import io.flutter.plugins.videoplayer.platformview.PlatformViewExoPlayerEventLis
 import io.flutter.view.TextureRegistry.SurfaceProducer;
 import java.lang.reflect.Field;
 import java.util.List;
+import kotlin.jvm.functions.Function0;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -76,7 +77,7 @@ public final class VideoPlayerTest {
         @NonNull MediaItem mediaItem,
         @NonNull VideoPlayerOptions options,
         @Nullable SurfaceProducer surfaceProducer,
-        @NonNull ExoPlayerProvider exoPlayerProvider) {
+        @NonNull Function0<? extends ExoPlayer> exoPlayerProvider) {
       super(events, mediaItem, options, surfaceProducer, exoPlayerProvider);
     }
 
@@ -131,7 +132,7 @@ public final class VideoPlayerTest {
 
   @Test
   public void configureRenderersFactoryAppliesDefaults() {
-    VideoPlayer.configureRenderersFactory(mockRenderersFactory, new VideoPlayerOptions());
+    RenderersFactories.configure(mockRenderersFactory, new VideoPlayerOptions());
 
     verify(mockRenderersFactory).setEnableDecoderFallback(false);
     verify(mockRenderersFactory, never()).forceDisableMediaCodecAsynchronousQueueing();
@@ -143,7 +144,7 @@ public final class VideoPlayerTest {
     options.enableDecoderFallback = true;
     options.disableMediaCodecAsyncQueueing = true;
 
-    VideoPlayer.configureRenderersFactory(mockRenderersFactory, options);
+    RenderersFactories.configure(mockRenderersFactory, options);
 
     verify(mockRenderersFactory).setEnableDecoderFallback(true);
     verify(mockRenderersFactory).forceDisableMediaCodecAsynchronousQueueing();

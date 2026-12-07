@@ -1,6 +1,14 @@
-## 2.13.0
+## 2.14.0
 
 * Adds per-player Android renderer options for decoder fallback and MediaCodec asynchronous queueing.
+
+## 2.13.0
+
+* Converts native implementation code to Kotlin.
+
+## 2.12.4
+
+* Fixes a minor native object leak when disposing a player instance.
 
 ## 2.12.3
 
